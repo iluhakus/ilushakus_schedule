@@ -7391,7 +7391,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")M.classList.
     e.preventDefault();localStorage.setItem('plannerRemember',gate.querySelector('#plannerRememberChk').checked?'1':'0');say('Виконується вхід…',true);
     const email=gate.querySelector('#plannerEmail').value.trim();
     const password=gate.querySelector('#plannerPassword').value;
-    const {data,error}=await supabase.auth.signInWithPassword({email,password});
+    const { data, error } = await supabase.auth.signUp({
+  email: email,
+  password: password,
+  options: {
+    emailRedirectTo: 'https://iluhakus.github.io/email-confirmed.html'
+  }
+});
     if(error){say(error.message);return;} await enter(data.user);
   });
   gate.querySelector('#plannerSignupBtn').addEventListener('click',async()=>{
